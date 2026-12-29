@@ -5,12 +5,36 @@
 */
 
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
+  --cover-image: url(../images/cover-image-light.png);
+  --background-color: #fff1f8;
+  --text-color: #333;
+  --accent-color: #ff8dcb;
+  --title-color: #ffc1e6;
+  --title-decor-color: #333;
+  --decor-color: #333;
+  --decor-hover-color: rgb(51 51 51 / 0.4);
+
+  color-scheme: light;
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+.theme-light .header__record {
+  display: none;
+}
+
+/* Автоматическая тема: у пользователя в системе выбран светлый режим */
+@media (prefers-color-scheme: light) {
+  :root {
+    --cover-image: url(../images/cover-image-light.png);
+    --background-color: #fff1f8;
+    --text-color: #333;
+    --accent-color: #ff8dcb;
+    --title-color: #ffc1e6;
+    --title-decor-color: #333;
+    --decor-color: #333;
+    --decor-hover-color: rgb(51 51 51 / 0.4);
+  }
+
+  :root:not(.theme-dark) .header__record {
+    display: none;
+  }
 }
